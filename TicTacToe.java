@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.Scanner;
 
 public class TicTacToe {
 
@@ -18,30 +19,30 @@ public class TicTacToe {
         System.out.println("Initial Board:");
         printBoard(board);
 
-        // Toss to decide first player
+        // Toss logic
         Random random = new Random();
-        int tossResult = random.nextInt(2); // 0 or 1
+        int tossResult = random.nextInt(2);
 
         String currentPlayer;
-        char currentSymbol;
-        char otherSymbol;
 
         if (tossResult == 0) {
-            currentPlayer = "Player 1";
-            currentSymbol = 'X';
-            otherSymbol = 'O';
+            currentPlayer = "Player";
         } else {
             currentPlayer = "Computer";
-            currentSymbol = 'X';
-            otherSymbol = 'O';
         }
 
-        System.out.println("\nToss Result:");
         System.out.println(currentPlayer + " starts first!");
-        System.out.println(currentPlayer + " gets symbol: " + currentSymbol);
-        System.out.println("Other player gets symbol: " + otherSymbol);
+
+        // Human player input
+        Scanner scanner = new Scanner(System.in);
+        int slot = getPlayerMove(scanner);
+
+        System.out.println("You selected slot: " + slot);
+
+        scanner.close();
     }
 
+    // Print board method
     public static void printBoard(char[][] board) {
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[i].length; j++) {
@@ -49,5 +50,12 @@ public class TicTacToe {
             }
             System.out.println();
         }
+    }
+
+    // Read player move
+    public static int getPlayerMove(Scanner scanner) {
+        System.out.print("Enter a slot number (1-9): ");
+        int slot = scanner.nextInt();
+        return slot;
     }
 }
