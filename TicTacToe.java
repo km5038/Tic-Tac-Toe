@@ -29,16 +29,17 @@ public class TicTacToe {
 
         Scanner scanner = new Scanner(System.in);
 
-        // Get slot input
         int slot = getPlayerMove(scanner);
 
-        // Convert slot to row/column
         int row = getRow(slot);
         int col = getCol(slot);
 
-        System.out.println("Slot " + slot + " maps to:");
-        System.out.println("Row: " + row);
-        System.out.println("Column: " + col);
+        // Validate move
+        if (isValidMove(board, row, col)) {
+            System.out.println("Valid move!");
+        } else {
+            System.out.println("Invalid move. Try again.");
+        }
 
         scanner.close();
     }
@@ -63,5 +64,20 @@ public class TicTacToe {
 
     public static int getCol(int slot) {
         return (slot - 1) % 3;
+    }
+
+    public static boolean isValidMove(char[][] board, int row, int col) {
+
+        // Check boundaries
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
+
+        // Check if cell is empty
+        if (board[row][col] != '-') {
+            return false;
+        }
+
+        return true;
     }
 }
