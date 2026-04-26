@@ -21,10 +21,14 @@ public class TicTacToe {
         Random random = new Random();
         int tossResult = random.nextInt(2);
 
+        char currentSymbol;
+
         if (tossResult == 0) {
             System.out.println("Player starts first!");
+            currentSymbol = 'X';
         } else {
             System.out.println("Computer starts first!");
+            currentSymbol = 'O';
         }
 
         Scanner scanner = new Scanner(System.in);
@@ -34,11 +38,13 @@ public class TicTacToe {
         int row = getRow(slot);
         int col = getCol(slot);
 
-        // Validate move
         if (isValidMove(board, row, col)) {
-            System.out.println("Valid move!");
+            placeMove(board, row, col, currentSymbol);
+
+            System.out.println("\nUpdated Board:");
+            printBoard(board);
         } else {
-            System.out.println("Invalid move. Try again.");
+            System.out.println("Invalid move.");
         }
 
         scanner.close();
@@ -67,17 +73,18 @@ public class TicTacToe {
     }
 
     public static boolean isValidMove(char[][] board, int row, int col) {
-
-        // Check boundaries
         if (row < 0 || row > 2 || col < 0 || col > 2) {
             return false;
         }
 
-        // Check if cell is empty
         if (board[row][col] != '-') {
             return false;
         }
 
         return true;
+    }
+
+    public static void placeMove(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 }
