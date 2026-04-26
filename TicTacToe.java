@@ -5,7 +5,6 @@ public class TicTacToe {
 
     public static void main(String[] args) {
 
-        // Create board
         char[][] board = new char[3][3];
 
         // Initialize board
@@ -15,7 +14,6 @@ public class TicTacToe {
             }
         }
 
-        // Display board
         System.out.println("Initial Board:");
         printBoard(board);
 
@@ -23,26 +21,28 @@ public class TicTacToe {
         Random random = new Random();
         int tossResult = random.nextInt(2);
 
-        String currentPlayer;
-
         if (tossResult == 0) {
-            currentPlayer = "Player";
+            System.out.println("Player starts first!");
         } else {
-            currentPlayer = "Computer";
+            System.out.println("Computer starts first!");
         }
 
-        System.out.println(currentPlayer + " starts first!");
-
-        // Human player input
         Scanner scanner = new Scanner(System.in);
+
+        // Get slot input
         int slot = getPlayerMove(scanner);
 
-        System.out.println("You selected slot: " + slot);
+        // Convert slot to row/column
+        int row = getRow(slot);
+        int col = getCol(slot);
+
+        System.out.println("Slot " + slot + " maps to:");
+        System.out.println("Row: " + row);
+        System.out.println("Column: " + col);
 
         scanner.close();
     }
 
-    // Print board method
     public static void printBoard(char[][] board) {
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[i].length; j++) {
@@ -52,10 +52,16 @@ public class TicTacToe {
         }
     }
 
-    // Read player move
     public static int getPlayerMove(Scanner scanner) {
         System.out.print("Enter a slot number (1-9): ");
-        int slot = scanner.nextInt();
-        return slot;
+        return scanner.nextInt();
+    }
+
+    public static int getRow(int slot) {
+        return (slot - 1) / 3;
+    }
+
+    public static int getCol(int slot) {
+        return (slot - 1) % 3;
     }
 }
