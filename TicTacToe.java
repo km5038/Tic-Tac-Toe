@@ -6,6 +6,8 @@ public class TicTacToe {
     public static void main(String[] args) {
 
         char[][] board = new char[3][3];
+        Random random = new Random();
+        Scanner scanner = new Scanner(System.in);
 
         // Initialize board
         for (int i = 0; i < board.length; i++) {
@@ -17,35 +19,23 @@ public class TicTacToe {
         System.out.println("Initial Board:");
         printBoard(board);
 
-        // Toss logic
-        Random random = new Random();
-        int tossResult = random.nextInt(2);
-
-        char currentSymbol;
-
-        if (tossResult == 0) {
-            System.out.println("Player starts first!");
-            currentSymbol = 'X';
-        } else {
-            System.out.println("Computer starts first!");
-            currentSymbol = 'O';
-        }
-
-        Scanner scanner = new Scanner(System.in);
-
+        // Human move
         int slot = getPlayerMove(scanner);
-
         int row = getRow(slot);
         int col = getCol(slot);
 
         if (isValidMove(board, row, col)) {
-            placeMove(board, row, col, currentSymbol);
-
-            System.out.println("\nUpdated Board:");
-            printBoard(board);
-        } else {
-            System.out.println("Invalid move.");
+            placeMove(board, row, col, 'X');
         }
+
+        System.out.println("\nBoard After Player Move:");
+        printBoard(board);
+
+        // Computer move
+        computerMove(board, random);
+
+        System.out.println("\nBoard After Computer Move:");
+        printBoard(board);
 
         scanner.close();
     }
@@ -77,14 +67,27 @@ public class TicTacToe {
             return false;
         }
 
-        if (board[row][col] != '-') {
-            return false;
-        }
-
-        return true;
+        return board[row][col] == '-';
     }
 
     public static void placeMove(char[][] board, int row, int col, char symbol) {
         board[row][col] = symbol;
+    }
+
+    public static void computerMove(char[][] board, Random random) {
+        int slot;
+        int row;
+        int col;
+
+        do {
+            slot = random.nextInt(9) + 1; // 1-9
+            row = getRow(slot);
+            col = getCol(slot);
+
+        } while (!isValidMove(board, row, col));
+
+        placeMove(board, row, col, 'O');
+
+        System.out.println("\nComputer selected slot: " + slot);
     }
 }
